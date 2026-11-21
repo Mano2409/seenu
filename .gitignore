@@ -1,0 +1,16 @@
+# Build output and IDE files
+.gradle/
+.kotlin/
+build/
+captures/
+.idea/
+*.iml
+.DS_Store
+
+# This laptop's SDK path (never commit)
+local.properties
+
+# Signing keys and secrets (never commit)
+*.jks
+*.keystore
+secrets.properties

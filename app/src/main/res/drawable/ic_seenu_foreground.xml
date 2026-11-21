@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seenu icon: a happy little bell (wake-up + alerts), ringing. Stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+
+    <!-- ringing lines -->
+    <path android:pathData="M30,44 L25,41 M29,51 L23,51 M30,58 L25,61 M78,44 L83,41 M79,51 L85,51 M78,58 L83,61"
+        android:strokeColor="#FFF5A524" android:strokeWidth="2.6" android:strokeLineCap="round" />
+
+    <!-- clapper -->
+    <path android:pathData="M54,80m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" android:fillColor="#FFE07A10" />
+
+    <!-- knob on top -->
+    <path android:pathData="M54,27.5m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="23.5"
+                android:endX="54" android:endY="31.5"
+                android:startColor="#FFFFCF5C" android:endColor="#FFF29A12" />
+        </aapt:attr>
+    </path>
+
+    <!-- bell body -->
+    <path android:pathData="M54,31 C43,31 37,39 37,50 L37,62 C37,66 34,69 31,71 L77,71 C74,69 71,66 71,62 L71,50 C71,39 65,31 54,31 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="31"
+                android:endX="54" android:endY="71"
+                android:startColor="#FFFFCF5C" android:endColor="#FFF5A021" />
+        </aapt:attr>
+    </path>
+
+    <!-- rim -->
+    <path android:pathData="M31.5,70 L76.5,70 A3.5,3.5 0,0 1,76.5 77 L31.5,77 A3.5,3.5 0,0 1,31.5 70 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="70"
+                android:endX="54" android:endY="77"
+                android:startColor="#FFF8AE36" android:endColor="#FFE58A12" />
+        </aapt:attr>
+    </path>
+
+    <!-- shine -->
+    <path android:pathData="M45,38 C42,41 41,45 41,50 L41,56 C41,57.6 43.5,57.6 43.5,56 L43.5,50 C43.5,46 44.5,43 46.5,40.5 C47.5,39 46,37 45,38 Z"
+        android:fillColor="#73FFFFFF" />
+
+    <!-- cheeks -->
+    <path android:pathData="M45,57m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" android:fillColor="#66FF7A45" />
+    <path android:pathData="M63,57m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" android:fillColor="#66FF7A45" />
+
+    <!-- happy closed eyes + smile -->
+    <path android:pathData="M45.5,51 Q48.5,47 51.5,51 M56.5,51 Q59.5,47 62.5,51"
+        android:strokeColor="#FF5A2E0C" android:strokeWidth="2.2" android:strokeLineCap="round" />
+    <path android:pathData="M48.5,57 Q54,62.5 59.5,57"
+        android:strokeColor="#FF5A2E0C" android:strokeWidth="2.4" android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- See who is calling (normal phone calls) -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Turn silent mode / Do Not Disturb off -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Show the "Sound is ON" notification with a Restore button -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Ask to be left out of battery optimisation -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Gemini (free API) writes smarter replies; needs internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Missed call from Mom/Dad -> SMS -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Check for internet: online voices need it, otherwise use an offline voice -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Hear you say "I'm awake" -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Show the wake-up screen over the lock screen and turn the screen on -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- "Display over other apps": lets the wake-up screen open even while you are using the phone -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Android 11+ needs this to find the speech recognizer and the text-to-speech voice -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Seenu"
+        android:theme="@style/Theme.Seenu">
+
+        <activity
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Mano, wake up!" screen: talks and listens until you say "I'm awake" -->
+        <activity
+            android:name=".WakeScreenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Seenu"
+            android:turnScreenOn="true" />
+
+        <!-- Seenu's silent popup window ("Amma asks…" with a text box) -->
+        <activity
+            android:name=".PopupActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Seenu.Popup"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android keeps this service alive. It sees WhatsApp call notifications
+             and also listens for normal phone calls. -->
+        <service
+            android:name=".JarvisListener"
+            android:exported="true"
+            android:label="Seenu"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Laptop test hook: only adb (shell has DUMP) can call it. Sends nothing. -->
+        <receiver
+            android:name=".TestReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!-- Your answer typed in the "Amma asks: ..." popup -->
+        <receiver
+            android:name=".AnswerReceiver"
+            android:exported="false" />
+
+        <!-- Logs whether the missed-call SMS went out -->
+        <receiver
+            android:name=".SmsSentReceiver"
+            android:exported="false" />
+
+        <!-- Puts your sound back (9 AM timer or the Restore button) -->
+        <receiver
+            android:name=".RestoreReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

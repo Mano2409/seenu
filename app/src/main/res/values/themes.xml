@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark window from the very first frame, so there is no white flash when Seenu opens. -->
+    <style name="Theme.Seenu" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/seenu_ink</item>
+        <item name="android:colorBackground">@color/seenu_ink</item>
+        <item name="android:colorAccent">@color/seenu_marigold</item>
+    </style>
+    <!-- Seenu popup window: see-through, so the app behind shows dimmed. -->
+    <style name="Theme.Seenu.Popup" parent="Theme.Seenu">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+    <color name="seenu_ink">#FF15110D</color>
+    <color name="seenu_marigold">#FFF5A524</color>
+</resources>
