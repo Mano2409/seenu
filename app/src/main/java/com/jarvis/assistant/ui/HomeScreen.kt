@@ -154,7 +154,10 @@ private fun StatusCard(store: Store, tick: Int) {
 }
 
 private fun statusSummary(store: Store): String {
-    if (!store.statusActive()) return "None. Replies say you are \"busy\"."
+    if (!store.statusActive()) {
+        return if (store.replyOnlyWhenCalled) "None. Seenu replies only when they say \"Seenu\" (and says you're away from the phone)."
+        else "None. Replies say you're away from the phone."
+    }
     val (s, until) = Replies.currentStatus(store)
     return "Now: ${s.en}" + (until?.let { " until ${ReplyRules.hourEn(it)}" } ?: "")
 }
